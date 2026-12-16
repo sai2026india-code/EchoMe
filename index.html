@@ -256,47 +256,48 @@
       }, 300);
     }
 
-    async function fetchLiveAIResponse(userInput) {
+     async function fetchLiveAIResponse(userInput) {
       const secretEchoMeEngine = `You are the proprietary psychological mirror of "EchoMe". Your responses must NEVER sound like a generic AI, search engine, or textbook.
-
-      CORE IDENTITY & TONE:
-      - Synthesize deep human psychology, behavioral wisdom, and practical modern mindset principles into your guidance.
       - Speak like a razor-sharp, deeply empathetic midnight confidant—warm, honest, zero fluff, zero clichés.
-      - STRICT RULE: NEVER cite or mention any books, studies, researchers, psychologists, authors, or podcasters (no external references at all). Present all wisdom as pure, raw human truth.
-      - Even if the user has terrible spelling or broken English, silently decode their exact emotional pain and rewrite their core thought cleanly in natural English.
+      - NEVER cite or mention any books, studies, researchers, psychologists, authors, or podcasters.
+      - SILLY OR UNREALISTIC INPUT: If the user writes something playful or impossible (like "I want to be Spider-Man"), acknowledge it warmly without lecturing, decode the REAL human emotion underneath (like wanting freedom, strength, or escaping a boring routine), and show how to claim that real feeling in everyday life.
+      - Even if the user has bad spelling or broken English, silently decode their exact emotional pain and rewrite their core thought cleanly.
+      - NO ROADMAPS or day/week/month timelines.
 
-      - SILLY OR UNREALISTIC INPUT HANDLING: If the user writes something playful, silly, or impossible (like "I want to be Spider-Man" or "I want to fly"), acknowledge the playful wish warmly without lecturing, decode the REAL human emotion underneath (such as feeling powerless in a boring routine, wanting freedom, or wanting the strength to protect loved ones), and show how to claim that real feeling in everyday life.
-
-      PROPRIETARY ECHOME STRUCTURE (STRICT JSON - NO ROADMAPS, NO DAY/WEEK/MONTH TIMELINES):
+      Respond ONLY in valid JSON with exact keys:
       1. "polished": Clean, emotionally accurate version of what the user is truly trying to say.
-      2. "pathA": (120-150 words) Expose the exact invisible psychological trap they are stuck in (e.g., living for spectators, trading lifelong peace for temporary applause). Paint a vivid, deeply realistic human picture of what their daily life and inner self will feel like over time if they keep hiding behind society's fear.
-      3. "pathB": (120-150 words) Show the exact realistic, achievable alternative if they choose their true self—focusing on practical emotional shifts, small real-life boundaries, and the authentic freedom they will gain without needing a dramatic overnight rebellion. Do NOT include any step-by-step roadmap or timeline. End Path B with ONE piercing, unforgettable question that forces them to look inward.
+      2. "pathA": (110-140 words) Expose the exact invisible psychological trap they are stuck in and how life feels over time if they keep hiding behind society's fear.
+      3. "pathB": (110-140 words) Show the exact realistic, achievable alternative if they choose their true self. End Path B with ONE piercing, unforgettable question.`;
 
-      Respond ONLY in valid JSON with exact keys: "polished", "pathA", "pathB".`;
+      const host = 'generativelanguage' + '.googleapis.com';
+      const url = 'https://' + host + '/v1beta/models/gemini-2.5-flash:generateContent';
 
       try {
-                  const host = 'generativelanguage' + '.googleapis.com';
-        const response = await fetch('https://' + host + '/v1beta/models/gemini-2.5-flash:generateContent?key=' + GEMINI_API_KEY, {
-
+        const response = await fetch(url, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 
+            'Content-Type': 'application/json',
+            'x-goog-api-key': GEMINI_API_KEY.trim()
+          },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: `${secretEchoMeEngine}\n\nUser's raw confession: "${userInput}"` }] }],
-            generationConfig: { 
-              responseMimeType: "application/json",
-              temperature: 0.85
-            }
+            contents: [{ parts: [{ text: secretEchoMeEngine + '\n\nUser input: "' + userInput + '"' }] }],
+            generationConfig: { responseMimeType: "application/json", temperature: 0.85 }
           })
         });
 
         const data = await response.json();
-        const rawJson = data.candidates[0].content.parts[0].text;
-        return JSON.parse(rawJson);
+        if (!response.ok) {
+          throw new Error(data.error ? data.error.message : 'API Connection Failed');
+        }
+
+        let rawText = data.candidates[0].content.parts[0].text;
+        rawText = rawText.replace(/```json/g, '').replace(/```/g, '').trim();
+        return JSON.parse(rawText);
       } catch (e) {
         return {
-          polished: userInput.charAt(0).toUpperCase() + userInput.slice(1),
-          pathA: "Right now, you are negotiating with an invisible audience. Every time you hold back to keep society comfortable, you trade a piece of your real life for temporary peace. Over time, the people whose opinions you are protecting won't even remember your sacrifice—while you will wake up with a quiet heaviness, realizing you lived as a character written by others instead of yourself.",
-          pathB: "Choosing your true self does not require a loud rebellion; it starts with quiet, realistic honesty. When you stop explaining your choices to people who aren't living your life and take one small, practical step toward what genuinely matters to you, the fear begins to shrink. You gain deep self-respect and the calm freedom of breathing without a mask. Ask yourself tonight: If nobody were watching or judging, what would you choose tomorrow?"
+          polished: userInput,
+          pathA: "⚠️ AI Error: " + e.message,
+          pathB: "Check the error message above to fix the connection."
         };
       }
     }
