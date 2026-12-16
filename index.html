@@ -3,93 +3,183 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EchoMe - Look Inside & Be Your True Self</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+  <title>EchoMe — Look Inside & Be Your True Self</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: radial-gradient(circle at top center, #1e1b4b 0%, #09090b 65%); }
+    .glass { background: rgba(24, 24, 27, 0.72); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .glow-btn { background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); box-shadow: 0 8px 25px -5px rgba(99, 102, 241, 0.5); }
+    .glow-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 30px -5px rgba(168, 85, 247, 0.6); }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 10px; }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-indigo-500 selection:text-white">
+<body class="text-zinc-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
 
-  <!-- Top Navbar -->
-  <header class="border-b border-slate-800/80 p-4 sticky top-0 bg-slate-950/90 backdrop-blur-md z-20">
-    <div class="max-w-xl mx-auto flex justify-between items-center">
-      <div>
-        <h1 class="text-xl font-extrabold tracking-wider text-indigo-400">EchoMe</h1>
-        <p class="text-[11px] text-slate-400">Look inside & be your true self</p>
+  <!-- Top App Bar -->
+  <header class="glass sticky top-0 z-30 px-4 py-3.5 border-b border-white/10">
+    <div class="max-w-lg mx-auto flex justify-between items-center">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center shadow-lg shadow-indigo-500/30 font-extrabold text-white text-lg">E</div>
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight bg-gradient-to-r from-white to-indigo-200 bg-clip-text text-transparent">EchoMe</h1>
+          <p class="text-[10px] text-emerald-400 flex items-center gap-1 font-medium"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Safe & Unmasked Space</p>
+        </div>
       </div>
       <div class="flex items-center gap-2">
-        <span id="userBadge" class="text-xs bg-slate-900 border border-slate-700 px-3 py-1 rounded-full text-indigo-300 font-medium">Guest</span>
-        <button id="logoutBtn" onclick="logout()" class="hidden text-xs text-slate-500 hover:text-rose-400">Exit</button>
+        <span id="userBadge" class="text-xs bg-white/5 border border-white/10 px-3 py-1.5 rounded-full text-indigo-300 font-semibold">Guest</span>
+        <button id="logoutBtn" onclick="logout()" class="hidden text-xs text-zinc-400 hover:text-rose-400 px-2 py-1">Exit</button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-xl mx-auto p-4 space-y-6 pb-20">
+  <!-- Main Container -->
+  <main class="max-w-lg w-full mx-auto px-4 pt-5 pb-28 flex-1">
 
-    <!-- Login / Identity Setup -->
-    <section id="loginSection" class="bg-slate-900/90 p-6 rounded-2xl border border-slate-800 shadow-xl space-y-4 mt-4">
-      <div class="space-y-1">
-        <h2 class="text-lg font-bold text-white">What are you hiding from society?</h2>
-        <p class="text-xs text-slate-400 leading-relaxed">No real name. No email. No judgment. Create a secret pen name and a 4-digit PIN to enter your safe space.</p>
+    <!-- Login Screen -->
+    <section id="loginSection" class="glass p-7 rounded-3xl space-y-5 mt-6 shadow-2xl">
+      <div class="text-center space-y-2">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">No Email • No Real Name</span>
+        <h2 class="text-2xl font-extrabold text-white leading-snug">What are you hiding from society?</h2>
+        <p class="text-xs text-zinc-400 leading-relaxed">Step out of society's shadow. Create a secret identity to reveal your true path and connect with unmasked souls.</p>
       </div>
-      <div class="flex gap-2">
-        <input id="penNameInput" type="text" placeholder="Secret Pen Name (e.g. FreeSoul)" class="w-2/3 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
-        <input id="pinInput" type="password" maxlength="4" placeholder="4-Digit PIN" class="w-1/3 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+      <div class="space-y-3 pt-2">
+        <input id="penNameInput" type="text" placeholder="Choose a Secret Pen Name (e.g. NightWalker)" class="w-full bg-zinc-950/80 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500 transition">
+        <input id="pinInput" type="password" maxlength="4" placeholder="Create 4-Digit Secret PIN" class="w-full bg-zinc-950/80 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500 transition">
+        <button onclick="enterApp()" class="w-full glow-btn text-white font-bold py-3.5 rounded-2xl text-sm transition duration-200">Enter Safe Space →</button>
       </div>
-      <button onclick="enterApp()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 rounded-xl text-sm transition shadow-lg shadow-indigo-600/20">Enter EchoMe</button>
     </section>
 
-    <!-- Main App Interface -->
-    <section id="appSection" class="hidden space-y-6">
-      
-      <!-- Confession & Mirror Box -->
-      <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-lg space-y-4">
-        <label class="block text-sm font-semibold text-indigo-300">What do you want to do, but fear society will judge you?</label>
-        <textarea id="confessionInput" rows="3" placeholder="Speak freely... nobody knows who you are." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3.5 text-sm text-slate-100 focus:outline-none focus:border-indigo-500"></textarea>
-        <button onclick="analyzeThought()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 rounded-xl text-sm transition">Look Inside (Reveal My Path)</button>
-      </div>
+    <!-- App Tabs Content -->
+    <div id="appSection" class="hidden space-y-6">
 
-      <!-- Psychological Mirror Output -->
-      <div id="mirrorResult" class="hidden bg-slate-900 p-5 rounded-2xl border border-indigo-500/50 shadow-xl space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-xs font-bold uppercase tracking-widest text-indigo-400">Your Inner Mirror</h3>
-          <span class="text-[10px] bg-indigo-500/10 text-indigo-300 px-2 py-0.5 rounded">Private Insight</span>
+      <!-- TAB 1: PUBLIC FEED -->
+      <section id="tabFeed" class="space-y-5">
+        <!-- Quick Prompt Banner -->
+        <div onclick="switchTab('mirror')" class="glass p-4 rounded-2xl flex items-center justify-between cursor-pointer hover:border-indigo-500/40 transition group">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-indigo-500/20 flex items-center justify-center text-indigo-300 font-bold text-lg group-hover:scale-110 transition">+</div>
+            <div>
+              <p class="text-sm font-semibold text-zinc-200">Got a secret fear or desire?</p>
+              <p class="text-xs text-zinc-400">Tap here to look inside & reveal your path...</p>
+            </div>
+          </div>
+          <span class="text-xs bg-indigo-500/20 text-indigo-300 px-3 py-1.5 rounded-xl font-semibold">Ask Mirror</span>
         </div>
-        <div class="space-y-3 text-sm bg-slate-950 p-4 rounded-xl border border-slate-800">
-          <p class="text-rose-300 leading-relaxed"><strong>⚠️ Society's Trap (Path A):</strong> <span id="fearText"></span></p>
-          <p class="text-emerald-300 leading-relaxed"><strong>✨ Your True Self (Path B):</strong> <span id="pathBText"></span></p>
-        </div>
-        <button onclick="publishPost()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-xl text-sm transition">Echo Anonymously to Inspire Others</button>
-      </div>
 
-      <!-- Public Unmasked Feed -->
-      <div class="space-y-4 pt-2">
-        <div class="flex justify-between items-center">
-          <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Unmasked Voices</h3>
-          <button onclick="loadFeed()" class="text-xs text-indigo-400 hover:underline">Refresh</button>
+        <!-- Category Filter Pills -->
+        <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar text-xs font-medium">
+          <button onclick="filterFeed('All')" class="px-3.5 py-1.5 rounded-full bg-indigo-600 text-white whitespace-nowrap">All Voices</button>
+          <button onclick="filterFeed('Career')" class="px-3.5 py-1.5 rounded-full glass text-zinc-300 hover:text-white whitespace-nowrap">💼 Career & Risk</button>
+          <button onclick="filterFeed('Love')" class="px-3.5 py-1.5 rounded-full glass text-zinc-300 hover:text-white whitespace-nowrap">💔 Love & Marriage</button>
+          <button onclick="filterFeed('Freedom')" class="px-3.5 py-1.5 rounded-full glass text-zinc-300 hover:text-white whitespace-nowrap">🕊️ Freedom & Taboo</button>
         </div>
+
+        <!-- Feed List -->
         <div id="feedContainer" class="space-y-4"></div>
-      </div>
+      </section>
 
-    </section>
+      <!-- TAB 2: PSYCHOLOGICAL MIRROR -->
+      <section id="tabMirror" class="hidden space-y-5">
+        <div class="glass p-6 rounded-3xl space-y-4 shadow-xl">
+          <div class="space-y-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-purple-400">Deep Psychological Mirror</span>
+            <h2 class="text-lg font-bold text-white">What do you want to do, but fear society will judge you?</h2>
+          </div>
 
+          <div class="flex gap-2 flex-wrap">
+            <select id="categoryInput" class="bg-zinc-950/90 border border-white/10 rounded-xl px-3 py-2 text-xs text-indigo-300 focus:outline-none">
+              <option value="Freedom">🕊️ Topic: Personal Freedom</option>
+              <option value="Career">💼 Topic: Career & Money</option>
+              <option value="Love">💔 Topic: Love & Relationship</option>
+              <option value="Family">🏠 Topic: Family & Society</option>
+            </select>
+          </div>
+
+          <textarea id="confessionInput" rows="4" placeholder="Write without fear... nobody knows who you are. Be 100% honest with yourself." class="w-full bg-zinc-950/80 border border-white/10 rounded-2xl p-4 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-purple-500 transition"></textarea>
+          
+          <button onclick="analyzeThought()" class="w-full glow-btn text-white font-bold py-3.5 rounded-2xl text-sm transition">✨ Reveal My Two Paths</button>
+        </div>
+
+        <!-- Mirror Output Card -->
+        <div id="mirrorResult" class="hidden glass p-6 rounded-3xl border-indigo-500/40 space-y-4 shadow-2xl">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <h3 class="text-sm font-extrabold text-indigo-300 flex items-center gap-2">🔮 Your Inner Reality</h3>
+            <span class="text-[10px] bg-emerald-500/10 text-emerald-300 px-2.5 py-1 rounded-full font-semibold">100% Private</span>
+          </div>
+          <div class="space-y-3 text-xs leading-relaxed">
+            <div class="bg-rose-950/30 border border-rose-500/20 p-3.5 rounded-2xl">
+              <p class="font-bold text-rose-400 mb-1">⛓️ Path A: Living in Society's Fear</p>
+              <p id="fearText" class="text-rose-200/90"></p>
+            </div>
+            <div class="bg-emerald-950/30 border border-emerald-500/20 p-3.5 rounded-2xl">
+              <p class="font-bold text-emerald-400 mb-1">🕊️ Path B: Choosing Your True Self</p>
+              <p id="pathBText" class="text-emerald-200/90"></p>
+            </div>
+          </div>
+          <button onclick="publishPost()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-2xl text-sm transition shadow-lg shadow-emerald-600/20">🌍 Echo Anonymously to Inspire Others</button>
+        </div>
+      </section>
+
+      <!-- TAB 3: MY SOUL PROFILE -->
+      <section id="tabProfile" class="hidden space-y-5">
+        <div class="glass p-6 rounded-3xl text-center space-y-3">
+          <div id="avatarCircle" class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-500 to-purple-500 mx-auto flex items-center justify-center text-2xl font-extrabold text-white shadow-xl">?</div>
+          <div>
+            <h2 id="profileName" class="text-lg font-bold text-white">@User</h2>
+            <p class="text-xs text-zinc-400">Secret Identity • Zero Digital Footprint</p>
+          </div>
+          <div class="bg-zinc-950/80 p-3 rounded-2xl border border-white/5 text-xs text-zinc-400">
+            Your Secret PIN: <span id="profilePin" class="text-indigo-400 font-bold tracking-widest">****</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
   </main>
 
+  <!-- Bottom Mobile App Navigation -->
+  <nav id="bottomNav" class="hidden glass fixed bottom-0 left-0 right-0 border-t border-white/10 px-6 py-2.5 z-30">
+    <div class="max-w-lg mx-auto flex justify-around items-center">
+      <button onclick="switchTab('feed')" id="navFeed" class="flex flex-col items-center gap-1 text-indigo-400 font-semibold text-[11px]">
+        <span class="text-lg">🌍</span>
+        <span>Unmasked</span>
+      </button>
+      <button onclick="switchTab('mirror')" id="navMirror" class="flex flex-col items-center gap-1 text-zinc-400 hover:text-white font-semibold text-[11px]">
+        <span class="w-11 h-11 -mt-6 rounded-2xl glow-btn flex items-center justify-center text-white text-xl shadow-lg">🔮</span>
+        <span>Look Inside</span>
+      </button>
+      <button onclick="switchTab('profile')" id="navProfile" class="flex flex-col items-center gap-1 text-zinc-400 hover:text-white font-semibold text-[11px]">
+        <span class="text-lg">👤</span>
+        <span>My Soul</span>
+      </button>
+    </div>
+  </nav>
+
   <script>
-   const SUPABASE_URL = 'https://qgwjjtajxlpwkhtdxesn.supabase.co';
+        const SUPABASE_URL = 'https://qgwjjtajxlpwkhtdxesn.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_KHk1I5eqEggKlVZ39DHvPA_8Q-S1kQj';
 
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     let currentUser = JSON.parse(localStorage.getItem('echome_user'));
     let currentAnalysis = {};
+    let allPosts = [];
+
+    // Sample inspiring posts so the app never looks empty
+    const seedPosts = [
+      { id: 'seed1', pen_name: 'SilentDreamer', category: 'Career', confession: 'I am 34 and hate my corporate job. I want to quit and open a small bakery, but everyone calls me crazy for leaving a stable salary.', path_b: 'Staying out of fear guarantees silent regret at 60. Taking a calculated leap brings short-term struggle but lifelong pride.', feels: 48, comments: [{user: 'FreeBird', text: 'I quit at 36. Best decision of my life!'}] },
+      { id: 'seed2', pen_name: 'GlassHeart', category: 'Love', confession: 'I do not want to get married just because I turned 30. Society makes me feel incomplete, even though I love my peaceful single life.', path_b: 'Marrying to please relatives destroys two lives. Owning your solitude builds unshakeable self-respect.', feels: 92, comments: [{user: 'SoloSoul', text: 'You are whole on your own. Stay strong!'}] }
+    ];
 
     if (currentUser) showApp();
 
     function enterApp() {
       const name = document.getElementById('penNameInput').value.trim();
       const pin = document.getElementById('pinInput').value.trim();
-      if (!name || pin.length < 4) return alert('Please enter a secret pen name and 4-digit PIN.');
+      if (!name || pin.length < 4) return alert('Enter a secret pen name and 4-digit PIN.');
       currentUser = { name, pin };
       localStorage.setItem('echome_user', JSON.stringify(currentUser));
       showApp();
@@ -103,21 +193,49 @@
     function showApp() {
       document.getElementById('loginSection').classList.add('hidden');
       document.getElementById('appSection').classList.remove('hidden');
+      document.getElementById('bottomNav').classList.remove('hidden');
       document.getElementById('logoutBtn').classList.remove('hidden');
       document.getElementById('userBadge').innerText = '@' + currentUser.name;
+      document.getElementById('profileName').innerText = '@' + currentUser.name;
+      document.getElementById('profilePin').innerText = currentUser.pin;
+      document.getElementById('avatarCircle').innerText = currentUser.name[0].toUpperCase();
       loadFeed();
+    }
+
+    function switchTab(tab) {
+      ['tabFeed', 'tabMirror', 'tabProfile'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['navFeed', 'navMirror', 'navProfile'].forEach(id => document.getElementById(id).classList.replace('text-indigo-400', 'text-zinc-400'));
+      
+      if (tab === 'feed') { document.getElementById('tabFeed').classList.remove('hidden'); document.getElementById('navFeed').classList.replace('text-zinc-400', 'text-indigo-400'); loadFeed(); }
+      if (tab === 'mirror') { document.getElementById('tabMirror').classList.remove('hidden'); document.getElementById('navMirror').classList.replace('text-zinc-400', 'text-indigo-400'); }
+      if (tab === 'profile') { document.getElementById('tabProfile').classList.remove('hidden'); document.getElementById('navProfile').classList.replace('text-zinc-400', 'text-indigo-400'); }
     }
 
     function analyzeThought() {
       const text = document.getElementById('confessionInput').value.trim();
+      const cat = document.getElementById('categoryInput').value;
       if (!text) return alert('Write what is inside your mind first.');
-      
-      currentAnalysis = {
-        confession: text,
-        fear: "If you keep hiding behind 'what will people say', you will live someone else's life and carry silent regret.",
-        pathB: "Facing brief judgment from society will unlock lifelong mental peace, self-respect, and true freedom."
+
+      const insights = {
+        Career: {
+          fear: "You are trading your one life for society's definition of 'safe'. Five years from now, the pain of regret will hurt far more than the fear of failure.",
+          pathB: "Start small while planning smart. Society will question you at first, but your courage will inspire the very people who doubted you."
+        },
+        Love: {
+          fear: "Staying in or entering a relationship just to protect 'family honor' slowly kills your inner peace and authenticity.",
+          pathB: "Choosing emotional honesty creates temporary noise from society, but opens the door to genuine peace and true companionship."
+        },
+        Freedom: {
+          fear: "The 'invisible police' in your mind is making you wear a mask. People are too busy with their own lives to care as much as you think.",
+          pathB: "Dropping the mask feels scary for 5 minutes, but brings a lifetime of breathing freely as your true self."
+        },
+        Family: {
+          fear: "Saying 'yes' to everyone else means saying 'no' to yourself. Guilt is often a tool used to keep you in a box.",
+          pathB: "Setting kind, firm boundaries teaches people how to respect your true self rather than your fake compliance."
+        }
       };
 
+      currentAnalysis = { confession: text, category: cat, fear: insights[cat].fear, pathB: insights[cat].pathB };
       document.getElementById('fearText').innerText = currentAnalysis.fear;
       document.getElementById('pathBText').innerText = currentAnalysis.pathB;
       document.getElementById('mirrorResult').classList.remove('hidden');
@@ -127,48 +245,61 @@
       const { error } = await db.from('posts').insert([{
         pen_name: currentUser.name,
         pin: currentUser.pin,
-        confession: currentAnalysis.confession,
+        confession: `[${currentAnalysis.category}] ` + currentAnalysis.confession,
         fear_analysis: currentAnalysis.fear,
         path_b: currentAnalysis.pathB
       }]);
-      if (error) return alert('Error saving: ' + error.message);
+      if (error) return alert('Error: ' + error.message);
       document.getElementById('confessionInput').value = '';
       document.getElementById('mirrorResult').classList.add('hidden');
-      loadFeed();
+      switchTab('feed');
     }
 
     async function loadFeed() {
       const { data } = await db.from('posts').select('*').order('created_at', { ascending: false });
+      allPosts = [...(data || []), ...seedPosts];
+      renderPosts(allPosts);
+    }
+
+    function filterFeed(cat) {
+      if (cat === 'All') return renderPosts(allPosts);
+      renderPosts(allPosts.filter(p => (p.confession || '').includes(cat) || p.category === cat));
+    }
+
+    function renderPosts(posts) {
       const container = document.getElementById('feedContainer');
       container.innerHTML = '';
-      if (!data || data.length === 0) {
-        container.innerHTML = '<p class="text-center text-xs text-slate-500 py-6">No voices yet. Be the first to echo your truth.</p>';
-        return;
-      }
-      data.forEach(post => {
+      posts.forEach(post => {
+        const isSeed = String(post.id).startsWith('seed');
         const commentsHtml = (post.comments || []).map(c => 
-          `<div class="bg-slate-950/80 px-3 py-2 rounded-lg text-xs text-slate-300 border border-slate-800/60"><span class="text-indigo-400 font-semibold">@${c.user}:</span> ${c.text}</div>`
+          `<div class="bg-zinc-950/70 px-3.5 py-2 rounded-xl text-xs text-zinc-300 border border-white/5"><span class="text-indigo-400 font-bold">@${c.user}:</span> ${c.text}</div>`
         ).join('');
 
         container.innerHTML += `
-          <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-3.5 shadow-md">
-            <div class="flex justify-between items-center text-xs">
-              <span class="font-bold text-indigo-400">@${post.pen_name}</span>
-              <span class="text-[11px] text-slate-500">Unmasked</span>
+          <div class="glass p-5 rounded-3xl space-y-3.5 shadow-lg transition hover:border-white/15">
+            <div class="flex justify-between items-center">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500/30 to-purple-500/30 border border-indigo-400/20 flex items-center justify-center text-xs font-bold text-indigo-300">${post.pen_name[0].toUpperCase()}</div>
+                <div>
+                  <span class="text-xs font-bold text-white block">@${post.pen_name}</span>
+                  <span class="text-[10px] text-zinc-500">Unmasked Soul</span>
+                </div>
+              </div>
+              <span class="text-[10px] bg-white/5 text-zinc-400 px-2.5 py-1 rounded-full">Verified Anonymous</span>
             </div>
-            <p class="text-sm text-slate-100 leading-relaxed">"${post.confession}"</p>
-            <div class="bg-slate-950 p-3 rounded-xl text-xs border border-slate-800/80">
-              <p class="text-emerald-400 leading-relaxed"><strong>✨ True Path:</strong> ${post.path_b}</p>
+            <p class="text-sm text-zinc-100 leading-relaxed font-normal">"${post.confession}"</p>
+            <div class="bg-emerald-950/25 p-3.5 rounded-2xl text-xs border border-emerald-500/20">
+              <p class="text-emerald-300 leading-relaxed"><strong>🕊️ True Path:</strong> ${post.path_b}</p>
             </div>
             <div class="flex items-center gap-2 pt-1">
-              <button onclick="feelPost(${post.id}, ${post.feels})" class="text-xs bg-slate-800 hover:bg-indigo-600/30 text-indigo-300 px-3.5 py-1.5 rounded-full transition font-medium">
-                ❤️ I Feel You (${post.feels})
+              <button onclick="${isSeed ? '' : `feelPost(${post.id}, ${post.feels})`}" class="text-xs bg-white/5 hover:bg-indigo-500/20 text-indigo-300 px-3.5 py-2 rounded-xl transition font-semibold flex items-center gap-1.5">
+                ❤️ I Feel You <span>(${post.feels})</span>
               </button>
-              <button onclick="addSupportComment(${post.id}, '${encodeURIComponent(JSON.stringify(post.comments || []))}')" class="text-xs bg-slate-800 hover:bg-emerald-600/30 text-emerald-300 px-3.5 py-1.5 rounded-full transition font-medium">
+              <button onclick="${isSeed ? "alert('Write your own confession to start live threads!')" : `addSupportComment(${post.id}, '${encodeURIComponent(JSON.stringify(post.comments || []))}')" `}" class="text-xs bg-white/5 hover:bg-emerald-500/20 text-emerald-300 px-3.5 py-2 rounded-xl transition font-semibold">
                 💬 Send Courage
               </button>
             </div>
-            ${commentsHtml ? `<div class="space-y-1.5 pt-2 border-t border-slate-800/60">${commentsHtml}</div>` : ''}
+            ${commentsHtml ? `<div class="space-y-1.5 pt-2 border-t border-white/5">${commentsHtml}</div>` : ''}
           </div>
         `;
       });
@@ -180,7 +311,7 @@
     }
 
     async function addSupportComment(id, encodedComments) {
-      const msg = prompt("Share positive support or your own experience (Be kind & judgment-free):");
+      const msg = prompt("Send kind encouragement or share your experience:");
       if (!msg || !msg.trim()) return;
       const existing = JSON.parse(decodeURIComponent(encodedComments));
       existing.push({ user: currentUser.name, text: msg.trim() });
