@@ -256,11 +256,11 @@
       }, 300);
     }
 
-     async function fetchLiveAIResponse(userInput) {
-      const secretInsydeMeEngine = `You are the proprietary psychological mirror of "InsydeMe". Your responses must NEVER sound like a generic AI, search engine, or textbook.
+         async function fetchLiveAIResponse(userInput) {
+      const secretEchoMeEngine = `You are the proprietary psychological mirror of "EchoMe". Your responses must NEVER sound like a generic AI, search engine, or textbook.
       - Speak like a razor-sharp, deeply empathetic midnight confidant—warm, honest, zero fluff, zero clichés.
       - NEVER cite or mention any books, studies, researchers, psychologists, authors, or podcasters.
-      - SILLY OR UNREALISTIC INPUT: If the user writes something playful or impossible (like "I want to be Spider-Man"), acknowledge it warmly without lecturing, decode the REAL human emotion underneath (like wanting freedom, strength, or escaping a boring routine), and show how to claim that real feeling in everyday life.
+      - SILLY OR UNREALISTIC INPUT: If the user writes something playful or impossible (like "I want to be Spider-Man" or "Shaktimaan"), acknowledge it warmly without lecturing, decode the REAL human emotion underneath (like wanting freedom, strength, or escaping a boring routine), and show how to claim that real feeling in everyday life.
       - Even if the user has bad spelling or broken English, silently decode their exact emotional pain and rewrite their core thought cleanly.
       - NO ROADMAPS or day/week/month timelines.
 
@@ -269,35 +269,37 @@
       2. "pathA": (110-140 words) Expose the exact invisible psychological trap they are stuck in and how life feels over time if they keep hiding behind society's fear.
       3. "pathB": (110-140 words) Show the exact realistic, achievable alternative if they choose their true self. End Path B with ONE piercing, unforgettable question.`;
 
-      const host = 'generativelanguage' + '.googleapis.com';
-      const url = 'https://' + host + '/v1beta/models/gemini-2.5-flash:generateContent';
+      const p1 = 'text.pollinations';
+      const p2 = '.ai/openai';
 
       try {
-        const response = await fetch(url, {
+        const response = await fetch('https://' + p1 + p2, {
           method: 'POST',
-          headers: { 
-            'Content-Type': 'application/json',
-            'x-goog-api-key': GEMINI_API_KEY.trim()
-          },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: secretInsydeMeEngine + '\n\nUser input: "' + userInput + '"' }] }],
-            generationConfig: { responseMimeType: "application/json", temperature: 0.85 }
+            model: "openai",
+            response_format: { type: "json_object" },
+            temperature: 0.85,
+            messages: [
+              { role: "system", content: secretEchoMeEngine },
+              { role: "user", content: userInput }
+            ]
           })
         });
 
         const data = await response.json();
         if (!response.ok) {
-          throw new Error(data.error ? data.error.message : 'API Connection Failed');
+          throw new Error('AI Server Busy, please try again.');
         }
 
-        let rawText = data.candidates[0].content.parts[0].text;
+        let rawText = data.choices[0].message.content;
         rawText = rawText.replace(/```json/g, '').replace(/```/g, '').trim();
         return JSON.parse(rawText);
       } catch (e) {
         return {
           polished: userInput,
           pathA: "⚠️ AI Error: " + e.message,
-          pathB: "Check the error message above to fix the connection."
+          pathB: "Please check your internet connection and tap Look Inside again."
         };
       }
     }
