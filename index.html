@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EchoMe — Your Friendly Safe Space</title>
+  <title>InsydeMe — Your Friendly Safe Space</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -35,7 +35,7 @@
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-sky-500 to-emerald-400 flex items-center justify-center shadow-md font-extrabold text-white text-lg">E</div>
         <div>
-          <h1 class="text-lg font-extrabold tracking-tight text-slate-800">EchoMe</h1>
+          <h1 class="text-lg font-extrabold tracking-tight text-slate-800">InsydeMe</h1>
           <p class="text-[11px] text-emerald-600 flex items-center gap-1 font-semibold"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Friendly & Judgment-Free</p>
         </div>
       </div>
@@ -175,7 +175,7 @@
     const GEMINI_API_KEY = 'AQ.Ab8RN6L89dORM9DSNs9y7h7RXqXWNQVHLFQrQn0UumiFY8TjOQ';
 
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    let currentUser = JSON.parse(localStorage.getItem('echome_user'));
+    let currentUser = JSON.parse(localStorage.getItem('InsydeMe_user'));
     let currentAnalysis = {};
 
     const seedPosts = [
@@ -190,12 +190,12 @@
       const pin = document.getElementById('pinInput').value.trim();
       if (!name || pin.length < 4) return alert('Please enter a secret pen name and 4-digit PIN.');
       currentUser = { name, pin };
-      localStorage.setItem('echome_user', JSON.stringify(currentUser));
+      localStorage.setItem('InsydeMe_user', JSON.stringify(currentUser));
       showApp();
     }
 
     function logout() {
-      localStorage.removeItem('echome_user');
+      localStorage.removeItem('InsydeMe_user');
       location.reload();
     }
 
@@ -257,7 +257,7 @@
     }
 
      async function fetchLiveAIResponse(userInput) {
-      const secretEchoMeEngine = `You are the proprietary psychological mirror of "EchoMe". Your responses must NEVER sound like a generic AI, search engine, or textbook.
+      const secretInsydeMeEngine = `You are the proprietary psychological mirror of "InsydeMe". Your responses must NEVER sound like a generic AI, search engine, or textbook.
       - Speak like a razor-sharp, deeply empathetic midnight confidant—warm, honest, zero fluff, zero clichés.
       - NEVER cite or mention any books, studies, researchers, psychologists, authors, or podcasters.
       - SILLY OR UNREALISTIC INPUT: If the user writes something playful or impossible (like "I want to be Spider-Man"), acknowledge it warmly without lecturing, decode the REAL human emotion underneath (like wanting freedom, strength, or escaping a boring routine), and show how to claim that real feeling in everyday life.
@@ -280,7 +280,7 @@
             'x-goog-api-key': GEMINI_API_KEY.trim()
           },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: secretEchoMeEngine + '\n\nUser input: "' + userInput + '"' }] }],
+            contents: [{ parts: [{ text: secretInsydeMeEngine + '\n\nUser input: "' + userInput + '"' }] }],
             generationConfig: { responseMimeType: "application/json", temperature: 0.85 }
           })
         });
